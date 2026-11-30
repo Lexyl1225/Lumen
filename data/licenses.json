@@ -1,0 +1,44 @@
+{
+  "allowedLicenses": [
+    "public-domain",
+    "cc0"
+  ],
+  "translations": {
+    "kjv": {
+      "name": "King James Version",
+      "year": 1769,
+      "license": "public-domain",
+      "licenseNote": "Public domain worldwide (1611, Oxford 1769 standard text).",
+      "sourceUrl": "https://github.com/midvash/bible-data/tree/main/versions/en/kjv",
+      "dataset": "https://github.com/midvash/bible-data",
+      "checkedAt": "2026-10-24"
+    },
+    "web": {
+      "name": "World English Bible",
+      "year": 2000,
+      "license": "public-domain",
+      "licenseNote": "Released into the public domain by Rainbow Missions, Inc.",
+      "sourceUrl": "https://worldenglish.bible/",
+      "dataset": "https://github.com/midvash/bible-data",
+      "checkedAt": "2026-10-24"
+    },
+    "asv": {
+      "name": "American Standard Version",
+      "year": 1901,
+      "license": "public-domain",
+      "licenseNote": "Public domain in the United States and worldwide.",
+      "sourceUrl": "https://github.com/midvash/bible-data/tree/main/versions/en/asv",
+      "dataset": "https://github.com/midvash/bible-data",
+      "checkedAt": "2026-10-24"
+    },
+    "dra": {
+      "name": "Douay-Rheims American Edition",
+      "year": 1899,
+      "license": "public-domain",
+      "licenseNote": "Public domain (1899 American edition of the Challoner revision).",
+      "sourceUrl": "https://github.com/midvash/bible-data/tree/main/versions/en/dra",
+      "dataset": "https://github.com/midvash/bible-data",
+      "checkedAt": "2026-10-24"
+    }
+  }
+}

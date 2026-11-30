@@ -1,0 +1,59 @@
+{
+  "name": "lumen",
+  "version": "0.1.0",
+  "private": true,
+  "description": "24x7 Lumenous — a public-domain Bible reading app with a grounded study widget.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:dev": "tsx scripts/dev-db.ts",
+    "bible:download": "tsx scripts/download-bible.ts",
+    "bible:import": "tsx scripts/import-bible.ts",
+    "bible:embed": "tsx scripts/embed-verses.ts",
+    "plans:seed": "tsx scripts/seed-plans.ts",
+    "role:grant": "tsx scripts/grant-role.ts"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.104.5",
+    "better-auth": "^1.7.12",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "drizzle-orm": "^0.45.4",
+    "lucide-react": "^1.61.0",
+    "marked": "^18.1.1",
+    "next": "^16.4.3",
+    "openai": "^7.43.0",
+    "postgres": "^3.4.9",
+    "radix-ui": "^1.8.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanitize-html": "^2.18.1",
+    "server-only": "^0.0.1",
+    "tailwind-merge": "^3.7.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.5.11",
+    "@electric-sql/pglite-pgvector": "^0.0.12",
+    "@electric-sql/pglite-socket": "^0.2.14",
+    "@tailwindcss/postcss": "^4.3.3",
+    "@types/node": "^22.20.5",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/sanitize-html": "^2.16.2",
+    "dotenv": "^18.0.9",
+    "drizzle-kit": "^0.31.11",
+    "tailwindcss": "^4.3.3",
+    "tsx": "^4.23.15",
+    "typescript": "5.9",
+    "vitest": "^4.1.12"
+  }
+}

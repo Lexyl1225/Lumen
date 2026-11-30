@@ -1,0 +1,258 @@
+@import "tailwindcss";
+
+/*
+ * Editorial reading room. Three complete themes; every color is a token so
+ * night is a real theme, not gray text on gray.
+ */
+@custom-variant night (&:where([data-theme="night"], [data-theme="night"] *));
+
+:root,
+[data-theme="paper"] {
+  --bg: #f6f1e7;
+  --surface: #fbf8f2;
+  --surface-2: #efe8da;
+  --ink: #1f1c18;
+  --ink-soft: #3a352e;
+  --muted: #5f574b;
+  --faint: #8a8070;
+  --rule: #ddd3c1;
+  --accent: #7a1f2b;
+  --accent-hover: #661823;
+  --accent-ink: #fffaf3;
+  --accent-wash: rgb(122 31 43 / 0.08);
+  --focus: #7a1f2b;
+  --selected: rgb(122 31 43 / 0.07);
+  --selected-rule: #7a1f2b;
+  --hl-amber: rgb(232 177 61 / 0.32);
+  --hl-sage: rgb(126 160 110 / 0.3);
+  --hl-sky: rgb(110 155 200 / 0.28);
+  --hl-rose: rgb(214 120 130 / 0.26);
+  --danger: #9b1c1c;
+  --success: #2f6b3a;
+  --shadow: 0 1px 2px rgb(40 30 15 / 0.06), 0 8px 24px rgb(40 30 15 / 0.08);
+  color-scheme: light;
+}
+
+[data-theme="sepia"] {
+  --bg: #efe2c6;
+  --surface: #f5ebd5;
+  --surface-2: #e6d6b4;
+  --ink: #2e2416;
+  --ink-soft: #43361f;
+  --muted: #62513a;
+  --faint: #86745a;
+  --rule: #d4c098;
+  --accent: #7d2a22;
+  --accent-hover: #67221b;
+  --accent-ink: #fbf3e2;
+  --accent-wash: rgb(125 42 34 / 0.09);
+  --focus: #7d2a22;
+  --selected: rgb(125 42 34 / 0.08);
+  --selected-rule: #7d2a22;
+  --hl-amber: rgb(214 150 40 / 0.3);
+  --hl-sage: rgb(110 140 90 / 0.3);
+  --hl-sky: rgb(90 130 170 / 0.26);
+  --hl-rose: rgb(200 100 105 / 0.26);
+  --danger: #8f1d14;
+  --success: #345e2c;
+  --shadow: 0 1px 2px rgb(60 40 10 / 0.08), 0 8px 24px rgb(60 40 10 / 0.1);
+  color-scheme: light;
+}
+
+[data-theme="night"] {
+  --bg: #13120f;
+  --surface: #1b1a16;
+  --surface-2: #24221d;
+  --ink: #ebe5d8;
+  --ink-soft: #d9d2c3;
+  --muted: #b0a794;
+  --faint: #8c8473;
+  --rule: #34312a;
+  --accent: #e0a0a6;
+  --accent-hover: #ecb7bc;
+  --accent-ink: #1a0f10;
+  --accent-wash: rgb(224 160 166 / 0.1);
+  --focus: #e0a0a6;
+  --selected: rgb(224 160 166 / 0.09);
+  --selected-rule: #e0a0a6;
+  --hl-amber: rgb(214 165 60 / 0.28);
+  --hl-sage: rgb(130 170 115 / 0.26);
+  --hl-sky: rgb(120 165 215 / 0.26);
+  --hl-rose: rgb(220 125 135 / 0.26);
+  --danger: #f08a80;
+  --success: #8fc69a;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 10px 30px rgb(0 0 0 / 0.45);
+  color-scheme: dark;
+}
+
+:root {
+  --reader-size: 20px;
+  --reader-leading: 1.7;
+  --reader-measure: 36rem;
+  --widget-offset: 0px;
+  --toolbar-height: 0px;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-rule: var(--rule);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-wash: var(--accent-wash);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+  --font-serif: var(--font-scripture), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-ui), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --shadow-soft: var(--shadow);
+}
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+/* Visible focus everywhere. */
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--accent-wash);
+}
+
+/* ───────────── Reader ───────────── */
+
+.reader-measure {
+  max-width: var(--reader-measure);
+}
+
+.scripture {
+  font-family: var(--font-serif);
+  font-size: var(--reader-size);
+  line-height: var(--reader-leading);
+  font-feature-settings: "kern", "liga", "onum";
+  hyphens: auto;
+}
+
+.verse {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  text-align: left;
+  padding: 0.15em 0.5rem 0.15em 2.1rem;
+  margin: 0 -0.5rem;
+  border-radius: 6px;
+  border-left: 3px solid transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.verse-num {
+  position: absolute;
+  left: 0.5rem;
+  top: 0.55em;
+  width: 1.3rem;
+  text-align: right;
+  font-family: var(--font-sans);
+  font-size: 0.62em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--faint);
+  user-select: none;
+}
+
+@media (hover: hover) {
+  .verse:hover {
+    background: var(--surface-2);
+  }
+}
+
+.verse[data-hl="amber"] { background: var(--hl-amber); }
+.verse[data-hl="sage"] { background: var(--hl-sage); }
+.verse[data-hl="sky"] { background: var(--hl-sky); }
+.verse[data-hl="rose"] { background: var(--hl-rose); }
+
+.verse[aria-pressed="true"] {
+  background-color: var(--selected);
+  border-left-color: var(--selected-rule);
+}
+.verse[aria-pressed="true"] .verse-num {
+  color: var(--accent);
+}
+
+.verse-note-mark {
+  display: inline-block;
+  margin-left: 0.35em;
+  width: 0.45em;
+  height: 0.45em;
+  border-radius: 999px;
+  background: var(--accent);
+  vertical-align: 0.25em;
+}
+
+.verse:target {
+  scroll-margin-top: 6rem;
+}
+
+/* Keep content clear of the docked widget on wide screens. */
+@media (min-width: 1024px) {
+  body[data-widget-open="true"] .reading-shell {
+    padding-right: 26rem;
+  }
+}
+
+/* Mobile: leave room for the bottom toolbar / widget sheet. */
+.bottom-safe {
+  padding-bottom: calc(var(--toolbar-height) + var(--widget-offset) + 5rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+  }
+}
+
+/* ───────────── Answer prose (widget, notes) ───────────── */
+
+.prose-lumen p { margin: 0 0 0.75em; }
+.prose-lumen p:last-child { margin-bottom: 0; }
+.prose-lumen ul, .prose-lumen ol { margin: 0 0 0.75em 1.25em; }
+.prose-lumen ul { list-style: disc; }
+.prose-lumen ol { list-style: decimal; }
+.prose-lumen li { margin: 0.2em 0; }
+.prose-lumen strong { font-weight: 600; }
+.prose-lumen em { font-style: italic; }
+.prose-lumen blockquote {
+  border-left: 3px solid var(--rule);
+  padding-left: 0.75em;
+  color: var(--ink-soft);
+  font-family: var(--font-serif);
+}
+.prose-lumen a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+.prose-lumen code { font-size: 0.9em; background: var(--surface-2); padding: 0.05em 0.3em; border-radius: 4px; }
+.prose-lumen h1, .prose-lumen h2, .prose-lumen h3 { font-weight: 600; margin: 0.6em 0 0.3em; }

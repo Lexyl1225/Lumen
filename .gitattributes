@@ -1,0 +1,3 @@
+# Vendored public-domain Bible JSON. Use git-lfs if your host limits file size:
+#   git lfs install && git lfs track "data/bible/**/*.json"
+data/bible/**/*.json -diff linguist-vendored
