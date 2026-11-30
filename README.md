@@ -32,6 +32,16 @@ npm run plans:seed              # Cover to Cover, Chronological, Bible in a Year
 npm run bible:embed -- --translation=kjv      # idempotent, batched, resumable (--batch, --max)
 
 npm run dev                     # http://localhost:3000
+
+# To Run the app
+# Open first terminal
+cd lumen
+npm run db:dev
+
+# Open second Terminal
+cd lumen
+npm run start
+
 ```
 
 **First admin:** put your email in `ADMIN_EMAILS` before you sign up, or run `npm run role:grant -- you@example.com admin`
