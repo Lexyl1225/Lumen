@@ -8,6 +8,10 @@ conversations. An admin panel manages users, translations, plans, the bot, moder
 **Scripture on screen always comes from Postgres.** The model never supplies the verse text the reader sees, and a
 citation renders only if that verse was retrieved or pinned for that turn.
 
+## 🖼️ User interface
+<img src="/images/home-page.png" width="50%"><img src="/images/lumen-page1.png" width="50%">
+<img src="/images/lumen-page2.png" width="50%"><img src="/images/lumen-page3.png" width="50%">
+
 ## Stack
 
 Next.js 16 (App Router, Server Components) · React 19 · TypeScript strict · Tailwind CSS v4 · shadcn-style components on
